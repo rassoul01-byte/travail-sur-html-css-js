@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulaire dev Data P8</title>
+  
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4ff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 40px;
+      width: 100%;
+      max-width: 550px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1a1a2e;
+      margin-bottom: 30px;
+      font-size: 22px;
+    }
+
+    .champ {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #4a4a8a;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .radio-group label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    input[type="radio"] {
+      accent-color: #4a4a8a;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .erreur {
+      color: red;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #1a1a2e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #4a4a8a;
+    }
+
+    #resultat {
+      display: none;
+      margin-top: 30px;
+      background: #f0f4ff;
+      border-left: 4px solid #4a4a8a;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    #resultat h2 {
+      color: #1a1a2e;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+
+    #resultat p {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    #resultat span {
+      font-weight: bold;
+      color: #4a4a8a;
+    }
+  </style>
+  
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>📋 Formulaire Dev Data P8</h1>
+
+    <!-- Nom -->
+    <div class="champ">
+      <label for="nom">Nom :</label>
+      <input type="text" id="nom" placeholder="Entrez votre nom">
+      <p class="erreur" id="erreur-nom">⚠️ Le nom est obligatoire.</p>
+    </div>
+
+    <!-- Age -->
+    <div class="champ">
+      <label for="age">Âge :</label>
+      <input type="number" id="age" placeholder="Entrez votre âge" min="1">
+      <p class="erreur" id="erreur-age">⚠️ L'âge est obligatoire et doit être positif.</p>
+    </div>
+
+    <!-- Sexe -->
+    <div class="champ">
+      <label>Sexe :</label>
+      <div class="radio-group">
+        <label><input type="radio" name="sexe" value="Homme"> Homme</label>
+        <label><input type="radio" name="sexe" value="Femme"> Femme</label>
+      </div>
+      <p class="erreur" id="erreur-sexe">⚠️ Veuillez choisir un sexe.</p>
+    </div>
+
+    <!-- Loisir -->
+    <div class="champ">
+      <label>Loisir (un seul choix) :</label>
+      <div class="radio-group">
+        <label><input type="radio" name="loisir" value="Football"> Football</label>
+        <label><input type="radio" name="loisir" value="Musique"> Musique</label>
+        <label><input type="radio" name="loisir" value="Cinéma"> Cinéma</label>
+        <label><input type="radio" name="loisir" value="Lecture"> Lecture</label>
+      </div>
+      <p class="erreur" id="erreur-loisir">⚠️ Veuillez choisir un loisir.</p>
+    </div>
+
+    <!-- Pays -->
+    <div class="champ">
+      <label for="pays">Pays :</label>
+      <select id="pays">
+        <option value="">-- Choisissez un pays --</option>
+        <option value="Sénégal">Sénégal</option>
+        <option value="Mali">Mali</option>
+        <option value=">Mauritanie">Mauritanie</option>
+        <option value="Guinée">Guinée</option>
+        <option value="Maroc">Maroc</option>
+        <option value="Autre">Autre</option>
+      </select>
+      <p class="erreur" id="erreur-pays">⚠️ Veuillez choisir un pays.</p>
+    </div>
+
+    <!-- Commentaire -->
+    <div class="champ">
+      <label for="commentaire">Commentaire :</label>
+      <textarea id="commentaire" placeholder="Écrivez votre commentaire ici..."></textarea>
+      <p class="erreur" id="erreur-commentaire">⚠️ Le commentaire est obligatoire.</p>
+    </div>
+
+    <!-- Bouton -->
+    <button type="button" onclick="validerFormulaire()">Envoyer</button>
+
+    <!-- Résultat -->
+    <div id="resultat">
+      <h2>✅ Données saisies :</h2>
+      <p>👤 Nom : <span id="affiche-nom"></span></p>
+      <p>🎂 Âge : <span id="affiche-age"></span> ans</p>
+      <p>⚧ Sexe : <span id="affiche-sexe"></span></p>
+      <p>🎯 Loisir : <span id="affiche-loisir"></span></p>
+      <p>🌍 Pays : <span id="affiche-pays"></span></p>
+      <p>💬 Commentaire : <span id="affiche-commentaire"></span></p>
+    </div>
+  </div>
+
+  <script>
+    function validerFormulaire() {
+
+      // Récupérer les valeurs
+      let nom         = document.getElementById("nom").value.trim();
+      let age         = document.getElementById("age").value;
+      let sexe        = document.querySelector('input[name="sexe"]:checked');
+      let loisir      = document.querySelector('input[name="loisir"]:checked');
+      let pays        = document.getElementById("pays").value;
+      let commentaire = document.getElementById("commentaire").value.trim();
+
+      // Cacher toutes les erreurs d'abord
+      document.querySelectorAll(".erreur").forEach(function(e) {
+        e.style.display = "none";
+      });
+
+      // Variable pour savoir si le formulaire est valide
+      let valide = true;
+
+      // Vérification nom
+      if (nom === "") {
+        document.getElementById("erreur-nom").style.display = "block";
+        valide = false;
+      }
+
+      // Vérification age
+      if (age === "" || age <= 0) {
+        document.getElementById("erreur-age").style.display = "block";
+        valide = false;
+      }
+
+      // Vérification sexe
+      if (!sexe) {
+        document.getElementById("erreur-sexe").style.display = "block";
+        valide = false;
+      }
+
+      // Vérification loisir
+      if (!loisir) {
+        document.getElementById("erreur-loisir").style.display = "block";
+        valide = false;
+      }
+
+      // Vérification pays
+      if (pays === "") {
+        document.getElementById("erreur-pays").style.display = "block";
+        valide = false;
+      }
+
+      // Vérification commentaire
+      if (commentaire === "") {
+        document.getElementById("erreur-commentaire").style.display = "block";
+        valide = false;
+      }
+
+      // Si tout est valide — afficher les données
+      if (valide) {
+        document.getElementById("affiche-nom").textContent         = nom;
+        document.getElementById("affiche-age").textContent         = age;
+        document.getElementById("affiche-sexe").textContent        = sexe.value;
+        document.getElementById("affiche-loisir").textContent      = loisir.value;
+        document.getElementById("affiche-pays").textContent        = pays;
+        document.getElementById("affiche-commentaire").textContent = commentaire;
+
+        document.getElementById("resultat").style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>

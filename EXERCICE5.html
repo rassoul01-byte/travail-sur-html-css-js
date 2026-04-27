@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Thème</title>
+  <style>
+    /* Thème clair — par défaut */
+    body {
+      background-color: white;
+      color: black;
+      transition: 0.3s;
+    }
+
+    /* Thème sombre — quand on ajoute la classe */
+    body.sombre {
+      background-color: #1a1a2e;
+      color: white;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Changer le thème</h1>
+  <button id="monBouton" onclick="changerTheme()">🌙 Mode Sombre</button>
+
+  <script>
+    function changerTheme() {
+      // Alterner la classe sombre sur le body
+      document.body.classList.toggle("sombre");
+
+      // Changer le texte du bouton
+      let bouton = document.getElementById("monBouton");
+
+      if (document.body.classList.contains("sombre")) {
+        bouton.textContent = "☀️ Mode Clair";
+      } else {
+        bouton.textContent = "🌙 Mode Sombre";
+      }
+    }
+  </script>
+
+</body>
+</html>

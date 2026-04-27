@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Liste dynamique</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4ff;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h1 {
+      color: #1a1a2e;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .saisie {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 14px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #4a4a8a;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #1a1a2e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #4a4a8a;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      background: #f0f4ff;
+      border-left: 4px solid #4a4a8a;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #333;
+      animation: apparaitre 0.3s ease;
+    }
+
+    @keyframes apparaitre {
+      from { opacity: 0; transform: translateY(-5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1> Ma liste dynamique</h1>
+
+    <div class="saisie">
+      <input type="text" id="monInput" placeholder="Écris quelque chose...">
+      <button onclick="ajouterElement()">Ajouter</button>
+    </div>
+
+    <ul id="maListe"></ul>
+  </div>
+
+  <script>
+    function ajouterElement() {
+
+      // 1. Lire ce que l'utilisateur a écrit
+      let valeur = document.getElementById("monInput").value.trim();
+
+      // 2. Vérifier que le champ n'est pas vide
+      if (valeur === "") {
+        alert("Écris quelque chose d'abord !");
+        return;
+      }
+
+      // 3. Créer un nouvel élément <li>
+      let nouvelElement = document.createElement("li");
+
+      // 4. Mettre le texte dans le <li>
+      nouvelElement.textContent = valeur;
+
+      // 5. Ajouter le <li> dans la liste <ul>
+      document.getElementById("maListe").appendChild(nouvelElement);
+
+      // 6. Vider le champ après ajout
+      document.getElementById("monInput").value = "";
+    }
+  </script>
+
+</body>
+</html>
